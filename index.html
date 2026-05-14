@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Letícia Ortiz — Dev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg:      #f4f1eb;
+  --bg2:     #edeae2;
+  --bg3:     #e5e1d8;
+  --ink:     #1a1714;
+  --ink2:    #3d3830;
+  --ink3:    #7a7368;
+  --accent:  #d4522a;
+  --accent2: #e8884f;
+  --accent3: #f5c9a8;
+  --blue:    #2a4dd4;
+  --green:   #2a7a4d;
+  --border:  #d8d2c6;
+  --mono:    'DM Mono', monospace;
+  --serif:   'DM Serif Display', serif;
+  --sans:    'Syne', sans-serif;
+  --r:       4px;
+  --wa:      #25d366;
+  --wa-dark: #128c3e;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CURSOR ── */
+#cursor {
+  position: fixed; top: 0; left: 0;
+  width: 10px; height: 10px;
+  background: var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s;
+}
+#cursor-ring {
+  position: fixed; top: 0; left: 0;
+  width: 36px; height: 36px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width 0.25s, height 0.25s, opacity 0.2s;
+  opacity: 0.5;
+}
+body:has(a:hover) #cursor,
+body:has(button:hover) #cursor { width: 16px; height: 16px; }
+body:has(a:hover) #cursor-ring,
+body:has(button:hover) #cursor-ring { width: 52px; height: 52px; opacity: 0.3; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 22px 52px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(244, 241, 235, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+nav.solid { border-color: var(--border); }
+.nav-logo {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+.nav-logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--ink2);
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  position: relative;
+  transition: color 0.2s;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -2px; left: 0;
+  width: 0; height: 1px;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--bg);
+  background: var(--ink);
+  border: none; cursor: none;
+  padding: 9px 20px;
+  border-radius: var(--r);
+  transition: background 0.2s, transform 0.15s;
+  text-decoration: none;
+  display: inline-block;
+}
+.nav-cta:hover { background: var(--accent); transform: translateY(-1px); }
+
+
+#hero {
+  min-height: 100vh;
+  padding: 140px 52px 80px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+#hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 52px 52px;
+  opacity: 0.45;
+}
+.hero-left { position: relative; z-index: 2; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--accent);
+  border: 1px solid var(--accent3);
+  background: #fff8f5;
+  padding: 5px 12px;
+  border-radius: 100px;
+  margin-bottom: 28px;
+  letter-spacing: 0.04em;
+  animation: fadeUp 0.6s ease 0.1s both;
+}
+.hero-tag::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: blink 1.4s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+.hero-name {
+  font-family: var(--serif);
+  font-size: clamp(3.2rem, 6vw, 6rem);
+  line-height: 1.0;
+  color: var(--ink);
+  margin-bottom: 6px;
+  animation: fadeUp 0.7s ease 0.2s both;
+}
+.hero-name em { font-style: italic; color: var(--accent); }
+.hero-role {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--ink3);
+  letter-spacing: 0.1em;
+  margin-bottom: 28px;
+  animation: fadeUp 0.7s ease 0.3s both;
+}
+.hero-bio {
+  font-size: 1.05rem;
+  color: var(--ink2);
+  line-height: 1.72;
+  max-width: 460px;
+  margin-bottom: 40px;
+  font-weight: 400;
+  animation: fadeUp 0.7s ease 0.35s both;
+}
+.hero-bio strong { color: var(--ink); font-weight: 600; }
+.hero-actions {
+  display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+  animation: fadeUp 0.7s ease 0.45s both;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  padding: 13px 26px;
+  border: none; border-radius: var(--r);
+  cursor: none; text-decoration: none;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  display: inline-block;
+}
+.btn-primary:hover {
+  background: #b83d1a;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(212,82,42,0.28);
+}
+.btn-secondary {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--ink2);
+  text-decoration: none;
+  padding: 12px 22px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r);
+  transition: border-color 0.2s, color 0.2s;
+  background: transparent; cursor: none;
+  display: inline-block;
+}
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 12px 22px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r);
+  background: var(--bg);
+  cursor: none;
+  transition: border-color 0.25s, color 0.25s, background 0.25s, transform 0.15s, box-shadow 0.25s;
+}
+.btn-whatsapp svg {
+  width: 15px; height: 15px;
+  fill: var(--ink3);
+  transition: fill 0.25s;
+  flex-shrink: 0;
+}
+.btn-whatsapp:hover {
+  border-color: var(--wa);
+  color: var(--wa-dark);
+  background: #f0fdf5;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37,211,102,0.18);
+}
+.btn-whatsapp:hover svg { fill: var(--wa); }
+
+.wa-float {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  padding: 12px 18px 12px 14px;
+  border-radius: 100px;
+  box-shadow: 0 4px 20px rgba(26,23,20,0.22);
+  cursor: none;
+  transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+  border: 1.5px solid transparent;
+}
+.wa-float:hover {
+  background: var(--wa-dark);
+  border-color: var(--wa);
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 10px 32px rgba(37,211,102,0.25);
+}
+.wa-float svg {
+  width: 18px; height: 18px;
+  fill: var(--wa);
+  flex-shrink: 0;
+}
+
+.wa-float::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 100px;
+  border: 1.5px solid var(--wa);
+  opacity: 0;
+  animation: waPulse 2.2s ease-in-out infinite;
+}
+@keyframes waPulse {
+  0%   { opacity: 0.5; transform: scale(1); }
+  100% { opacity: 0;   transform: scale(1.15); }
+}
+
+/* ── CODE WINDOW ── */
+.hero-right {
+  position: relative; z-index: 2;
+  animation: fadeUp 0.8s ease 0.5s both;
+}
+.code-window {
+  background: #1d1b18;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(26,23,20,0.18), 0 2px 8px rgba(0,0,0,0.1);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+.code-topbar {
+  background: #2a2724;
+  padding: 12px 16px;
+  display: flex; align-items: center; gap: 7px;
+}
+.dot { width: 11px; height: 11px; border-radius: 50%; }
+.dot-r { background: #ff5f57; }
+.dot-y { background: #febc2e; }
+.dot-g { background: #28c840; }
+.code-filename {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: #666;
+  margin-left: 8px;
+  letter-spacing: 0.04em;
+}
+.code-body { padding: 22px 26px; overflow-x: auto; }
+.code-body pre { white-space: pre; }
+.c-comment { color: #6a7a5e; }
+.c-key     { color: #c678dd; }
+.c-str     { color: #98c379; }
+.c-num     { color: #d19a66; }
+.c-fn      { color: #61afef; }
+.c-var     { color: #e5c07b; }
+.c-punct   { color: #abb2bf; }
+.c-kw      { color: #e06c75; }
+.cursor-blink {
+  display: inline-block;
+  width: 2px; height: 13px;
+  background: #abb2bf;
+  margin-left: 2px;
+  vertical-align: middle;
+  animation: blink 1s step-end infinite;
+}
+
+/* ── ABOUT ── */
+#about {
+  padding: 120px 52px;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 80px;
+  align-items: start;
+  border-top: 1px solid var(--border);
+}
+.section-number {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  margin-bottom: 14px;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+  line-height: 1.05;
+  color: var(--ink);
+  margin-bottom: 28px;
+}
+.section-title em { font-style: italic; color: var(--accent); }
+.about-text p {
+  font-size: 1rem;
+  color: var(--ink2);
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+.about-text p:last-child { margin-bottom: 0; }
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 36px;
+}
+.skill-item {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.skill-item:hover {
+  border-color: var(--accent2);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212,82,42,0.1);
+}
+.skill-name {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.skill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+.skill-bar-wrap { width: 100%; height: 3px; background: var(--bg3); border-radius: 2px; overflow: hidden; }
+.skill-bar {
+  height: 100%; border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  width: 0;
+  transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.about-sidebar { position: sticky; top: 120px; }
+.info-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px;
+  margin-bottom: 16px;
+}
+.info-card h3 {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--ink3);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.88rem;
+}
+.info-row:last-child { border-bottom: none; }
+.info-label { color: var(--ink3); font-size: 0.78rem; }
+.info-val { font-family: var(--mono); font-size: 0.75rem; color: var(--ink); }
+.status-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: var(--mono); font-size: 0.65rem;
+  color: var(--green);
+  background: #edf7f1;
+  border: 1px solid #b8deca;
+  padding: 3px 9px; border-radius: 100px;
+}
+.status-badge::before {
+  content: ''; width: 5px; height: 5px;
+  border-radius: 50%; background: var(--green);
+  animation: blink 1.5s ease-in-out infinite;
+}
+
+
+#projects {
+  padding: 120px 52px;
+  border-top: 1px solid var(--border);
+}
+.projects-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 56px;
+}
+.projects-list {
+  display: flex; flex-direction: column;
+  gap: 1px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.project-row {
+  background: var(--bg);
+  padding: 32px 36px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 28px;
+  align-items: center;
+  cursor: none;
+  transition: background 0.2s;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.project-row:last-child { border-bottom: none; }
+.project-row::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 0; background: var(--accent);
+  transition: width 0.25s ease;
+}
+.project-row:hover { background: var(--bg2); }
+.project-row:hover::before { width: 3px; }
+.project-num {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--ink3);
+  letter-spacing: 0.08em;
+  min-width: 32px;
+}
+.project-name {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  color: var(--ink);
+  margin-bottom: 6px;
+  transition: color 0.2s;
+}
+.project-row:hover .project-name { color: var(--accent); }
+.project-desc {
+  font-size: 0.88rem;
+  color: var(--ink3);
+  line-height: 1.6;
+  max-width: 560px;
+}
+.project-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+.tag {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  padding: 3px 9px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  color: var(--ink2);
+  background: var(--bg);
+  letter-spacing: 0.04em;
+}
+.tag.py   { border-color: #b8c8e8; color: var(--blue); background: #f0f4fc; }
+.tag.js   { border-color: #e8d8a0; color: #7a6010; background: #fdf9ec; }
+.tag.java { border-color: #e8b8a0; color: #7a3010; background: #fdf3ec; }
+.tag.html { border-color: #e8c0b8; color: #7a2010; background: #fdf0ee; }
+.project-arrow {
+  font-size: 1.2rem;
+  color: var(--ink3);
+  transition: transform 0.2s, color 0.2s;
+  text-decoration: none;
+}
+.project-row:hover .project-arrow { transform: translateX(4px) translateY(-4px); color: var(--accent); }
+
+/* ── LEARNING ── */
+#learning {
+  padding: 100px 52px;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+}
+.learning-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 52px;
+}
+.learn-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px;
+  position: relative; overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.learn-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 36px rgba(26,23,20,0.1);
+  border-color: var(--accent2);
+}
+.learn-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+.learn-icon { font-size: 1.8rem; line-height: 1; }
+.learn-status {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  padding: 3px 9px;
+  border-radius: 100px;
+}
+.ls-learning { background: #fff3ec; color: var(--accent);  border: 1px solid var(--accent3); }
+.ls-solid    { background: #edf7f1; color: var(--green);   border: 1px solid #b8deca; }
+.ls-growing  { background: #f0f4fc; color: var(--blue);    border: 1px solid #b8c8e8; }
+.learn-name { font-family: var(--mono); font-size: 0.85rem; color: var(--ink); font-weight: 500; margin-bottom: 8px; }
+.learn-desc { font-size: 0.82rem; color: var(--ink3); line-height: 1.65; margin-bottom: 18px; }
+.learn-progress-wrap { height: 3px; background: var(--bg3); border-radius: 2px; overflow: hidden; }
+.learn-progress-fill { height: 100%; border-radius: 2px; width: 0; transition: width 1.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.lp-accent { background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+.lp-green  { background: linear-gradient(90deg, var(--green), #4aad7a); }
+.lp-blue   { background: linear-gradient(90deg, var(--blue), #5a7ae8); }
+
+/* ── CONTACT ── */
+#contact {
+  padding: 120px 52px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.contact-headline {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+  line-height: 1.05;
+  color: var(--ink);
+  margin-bottom: 22px;
+}
+.contact-headline em { font-style: italic; color: var(--accent); }
+.contact-sub {
+  font-size: 1rem;
+  color: var(--ink2);
+  line-height: 1.75;
+  margin-bottom: 36px;
+}
+.contact-links { display: flex; flex-direction: column; gap: 12px; }
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  text-decoration: none;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  background: var(--bg);
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+.contact-link:hover {
+  border-color: var(--accent);
+  background: #fff8f5;
+  transform: translateX(4px);
+}
+
+.contact-link.wa-link:hover {
+  border-color: var(--wa);
+  background: #f0fdf5;
+}
+.contact-link.wa-link:hover .contact-link-arrow { color: var(--wa-dark); }
+.contact-link-icon { font-size: 1.1rem; width: 22px; text-align: center; }
+.contact-link-label { flex: 1; }
+.contact-link-arrow { color: var(--ink3); transition: color 0.2s; }
+.contact-link:hover .contact-link-arrow { color: var(--accent); }
+
+/* ── FORM ── */
+.contact-form {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 36px;
+}
+.contact-form h3 {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--ink3);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.form-group { margin-bottom: 16px; }
+.form-label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  color: var(--ink3);
+  margin-bottom: 7px;
+  text-transform: uppercase;
+}
+.form-input, .form-textarea {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 11px 14px;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  resize: none;
+}
+.form-input:focus, .form-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(212,82,42,0.1);
+}
+.form-textarea { height: 110px; }
+.form-submit {
+  width: 100%;
+  padding: 13px;
+  background: var(--ink);
+  color: #fff;
+  border: none;
+  border-radius: var(--r);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  cursor: none;
+  transition: background 0.2s, transform 0.15s;
+  margin-top: 6px;
+}
+.form-submit:hover { background: var(--accent); transform: translateY(-1px); }
+
+
+footer {
+  padding: 28px 52px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg2);
+}
+.footer-left { font-family: var(--mono); font-size: 0.68rem; color: var(--ink3); letter-spacing: 0.04em; }
+.footer-left span { color: var(--accent); }
+.footer-right { font-family: var(--mono); font-size: 0.65rem; color: var(--ink3); }
+
+/* ── ANIMAÇÕES ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+.reveal-d4 { transition-delay: 0.4s; }
+
+/* ── RESPONSIVO ── */
+@media (max-width: 900px) {
+  nav { padding: 18px 24px; }
+  .nav-links { display: none; }
+  #hero { grid-template-columns: 1fr; padding: 120px 24px 60px; }
+  .hero-right { display: none; }
+  #about { grid-template-columns: 1fr; padding: 80px 24px; gap: 48px; }
+  .about-sidebar { position: static; }
+  #projects { padding: 80px 24px; }
+  .project-row { grid-template-columns: 1fr; gap: 12px; padding: 24px; }
+  .project-num { display: none; }
+  #learning { padding: 80px 24px; }
+  .learning-grid { grid-template-columns: 1fr; }
+  #contact { grid-template-columns: 1fr; padding: 80px 24px; gap: 48px; }
+  footer { padding: 22px 24px; flex-direction: column; gap: 8px; text-align: center; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .wa-float span.wa-label { display: none; }
+  .wa-float { padding: 13px; }
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<a
+  href="https://wa.me/5548991808159?text=Ol%C3%A1%20Let%C3%ADcia%2C%20vim%20pelo%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar!"
+  target="_blank"
+  rel="noopener"
+  class="wa-float"
+  title="Falar no WhatsApp"
+>
+  
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16 2C8.268 2 2 8.268 2 16c0 2.478.676 4.797 1.852 6.787L2 30l7.42-1.82A13.94 13.94 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2Zm0 25.6a11.56 11.56 0 0 1-5.88-1.6l-.42-.25-4.4 1.08 1.12-4.28-.27-.44A11.56 11.56 0 0 1 4.4 16C4.4 9.594 9.594 4.4 16 4.4S27.6 9.594 27.6 16 22.406 27.6 16 27.6Zm6.32-8.64c-.346-.174-2.05-1.012-2.368-1.126-.316-.116-.548-.174-.78.174-.23.346-.894 1.126-1.096 1.358-.202.23-.404.26-.75.086-.346-.174-1.46-.538-2.782-1.716-1.028-.916-1.722-2.048-1.924-2.394-.202-.346-.022-.532.152-.706.156-.154.346-.404.52-.606.172-.2.23-.346.346-.578.114-.23.058-.432-.028-.606-.086-.174-.78-1.878-1.068-2.572-.282-.674-.568-.582-.78-.594-.202-.01-.432-.012-.664-.012-.23 0-.606.086-.924.432-.316.346-1.21 1.184-1.21 2.888s1.238 3.35 1.41 3.582c.174.23 2.438 3.72 5.908 5.214.826.356 1.47.568 1.972.728.828.264 1.582.226 2.178.138.664-.1 2.05-.838 2.34-1.648.29-.81.29-1.504.202-1.648-.086-.144-.316-.23-.664-.404Z"/>
+  </svg>
+  <span class="wa-label">WhatsApp</span>
+</a>
+
+<nav id="navbar">
+  <a href="#" class="nav-logo"><span>leticia</span>.dev</a>
+  <ul class="nav-links">
+    <li><a href="#about">sobre</a></li>
+    <li><a href="#projects">projetos</a></li>
+    <li><a href="#learning">aprendizado</a></li>
+    <li><a href="#contact">contato</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">falar comigo →</a>
+</nav>
+
+
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-tag">disponível para oportunidades</div>
+    <h1 class="hero-name">Letícia<br><em>Ortiz</em></h1>
+    <p class="hero-role">// FRONTEND DEV · PYTHON · JS</p>
+    <p class="hero-bio">
+      Construindo uma base sólida em desenvolvimento de software com foco em lógica e funcionalidade.
+      Atualmente aplico Python e JavaScript em projetos práticos enquanto aprofundo meus estudos em Java.
+      Busco criar interfaces eficientes através de código limpo e soluções tecnicamente coerentes.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">ver projetos</a>
+      <a href="#contact" class="btn-secondary">entrar em contato</a>
+  
+      <a
+        href="https://wa.me/5548991808159?text=Ol%C3%A1%20Let%C3%ADcia%2C%20vim%20pelo%20seu%20portf%C3%B3lio!"
+        target="_blank"
+        rel="noopener"
+        class="btn-whatsapp"
+      >
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 2C8.268 2 2 8.268 2 16c0 2.478.676 4.797 1.852 6.787L2 30l7.42-1.82A13.94 13.94 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2Zm0 25.6a11.56 11.56 0 0 1-5.88-1.6l-.42-.25-4.4 1.08 1.12-4.28-.27-.44A11.56 11.56 0 0 1 4.4 16C4.4 9.594 9.594 4.4 16 4.4S27.6 9.594 27.6 16 22.406 27.6 16 27.6Zm6.32-8.64c-.346-.174-2.05-1.012-2.368-1.126-.316-.116-.548-.174-.78.174-.23.346-.894 1.126-1.096 1.358-.202.23-.404.26-.75.086-.346-.174-1.46-.538-2.782-1.716-1.028-.916-1.722-2.048-1.924-2.394-.202-.346-.022-.532.152-.706.156-.154.346-.404.52-.606.172-.2.23-.346.346-.578.114-.23.058-.432-.028-.606-.086-.174-.78-1.878-1.068-2.572-.282-.674-.568-.582-.78-.594-.202-.01-.432-.012-.664-.012-.23 0-.606.086-.924.432-.316.346-1.21 1.184-1.21 2.888s1.238 3.35 1.41 3.582c.174.23 2.438 3.72 5.908 5.214.826.356 1.47.568 1.972.728.828.264 1.582.226 2.178.138.664-.1 2.05-.838 2.34-1.648.29-.81.29-1.504.202-1.648-.086-.144-.316-.23-.664-.404Z"/>
+        </svg>
+        whatsapp
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="code-window">
+      <div class="code-topbar">
+        <div class="dot dot-r"></div>
+        <div class="dot dot-y"></div>
+        <div class="dot dot-g"></div>
+        <span class="code-filename">leticia_ortiz.py</span>
+      </div>
+      <div class="code-body">
+        <pre><code><span class="c-comment"># quem eu sou</span>
+
+<span class="c-key">class</span> <span class="c-fn">Developer</span><span class="c-punct">:</span>
+
+    <span class="c-key">def</span> <span class="c-fn">__init__</span><span class="c-punct">(</span><span class="c-var">self</span><span class="c-punct">):</span>
+        <span class="c-var">self</span><span class="c-punct">.</span>name    <span class="c-punct">=</span> <span class="c-str">"Letícia Ortiz"</span>
+        <span class="c-var">self</span><span class="c-punct">.</span>role    <span class="c-punct">=</span> <span class="c-str">"Frontend Dev"</span>
+        <span class="c-var">self</span><span class="c-punct">.</span>stack   <span class="c-punct">=</span> <span class="c-punct">[</span>
+            <span class="c-str">"Python"</span><span class="c-punct">,</span>
+            <span class="c-str">"JavaScript"</span><span class="c-punct">,</span>
+            <span class="c-str">"HTML/CSS"</span><span class="c-punct">,</span>
+            <span class="c-str">"Java"</span> <span class="c-comment"># learning 🔥</span>
+        <span class="c-punct">]</span>
+        <span class="c-var">self</span><span class="c-punct">.</span>open_to <span class="c-punct">=</span> <span class="c-kw">True</span>
+        <span class="c-var">self</span><span class="c-punct">.</span>coffee   <span class="c-punct">=</span> <span class="c-str">"necessário"</span>
+
+    <span class="c-key">def</span> <span class="c-fn">contact</span><span class="c-punct">(</span><span class="c-var">self</span><span class="c-punct">):</span>
+        <span class="c-key">return</span> <span class="c-str">"vamos construir algo"</span>
+
+<span class="c-var">eu</span> <span class="c-punct">=</span> <span class="c-fn">Developer</span><span class="c-punct">()</span>
+<span class="c-fn">print</span><span class="c-punct">(</span><span class="c-var">eu</span><span class="c-punct">.</span><span class="c-fn">contact</span><span class="c-punct">())</span>
+<span class="c-comment"># → "vamos construir algo"</span><span class="cursor-blink"></span>
+</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="about">
+  <div class="about-sidebar reveal">
+    <div class="info-card">
+      <h3>// info</h3>
+      <div class="info-row">
+        <span class="info-label">nome</span>
+        <span class="info-val">Letícia Ortiz</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">foco</span>
+        <span class="info-val">Frontend Dev</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">status</span>
+        <span class="status-badge">aberta a vagas</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">localização</span>
+        <span class="info-val">Brasil 🇧🇷</span>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3>// skills</h3>
+      <div class="skills-grid" style="margin-top:0;">
+        <div class="skill-item">
+          <div class="skill-name"><div class="skill-dot"></div>Python</div>
+          <div class="skill-bar-wrap"><div class="skill-bar" data-width="72"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name"><div class="skill-dot"></div>JavaScript</div>
+          <div class="skill-bar-wrap"><div class="skill-bar" data-width="65"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name"><div class="skill-dot"></div>HTML/CSS</div>
+          <div class="skill-bar-wrap"><div class="skill-bar" data-width="80"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name"><div class="skill-dot"></div>Java</div>
+          <div class="skill-bar-wrap"><div class="skill-bar" data-width="28"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name"><div class="skill-dot"></div>Git</div>
+          <div class="skill-bar-wrap"><div class="skill-bar" data-width="60"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name"><div class="skill-dot"></div>UI/UX</div>
+          <div class="skill-bar-wrap"><div class="skill-bar" data-width="55"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-text">
+    <p class="section-number reveal">// 01</p>
+    <h2 class="section-title reveal reveal-d1">Sobre <em>mim</em></h2>
+    <div class="reveal reveal-d2">
+      <p>
+        Olá! Sou a Letícia, desenvolvedora frontend com foco em criar experiências que fazem sentido pra quem usa.
+        Comecei com Python, quis aprender outras linguagens então fui para o JavaScript e agora estou encarando Java como próximo desafio.
+      </p>
+      <p>
+        Acredito que bom código vai além de funcionar — ele precisa ser legível, sustentável e feito com intenção. Estou sempre em constante evolução.
+      </p>
+      <p>
+        Quando não estou codando, estou estudando design de interfaces, lendo sobre arquitetura de software ou descobrindo como fazer mais com menos linhas de código.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJETO ── -->
+<section id="projects">
+  <div class="projects-header">
+    <div>
+      <p class="section-number reveal">// 02</p>
+      <h2 class="section-title reveal reveal-d1">Projetos</h2>
+    </div>
+    <a href="https://github.com/" target="_blank" class="btn-secondary reveal">ver no GitHub →</a>
+  </div>
+
+  <div class="projects-list">
+    <div class="project-row reveal">
+      <span class="project-num">01</span>
+      <div class="project-info">
+        <h3 class="project-name">Automação de Planilhas</h3>
+        <p class="project-desc">Script Python para automatizar leitura, processamento e exportação de dados em Excel. Economiza horas de trabalho manual com relatórios configuráveis.</p>
+        <div class="project-tags">
+          <span class="tag py">Python</span>
+          <span class="tag">pandas</span>
+          <span class="tag">openpyxl</span>
+        </div>
+      </div>
+      <a href="https://github.com/" target="_blank" class="project-arrow">↗</a>
+    </div>
+
+    <div class="project-row reveal reveal-d1">
+      <span class="project-num">02</span>
+      <div class="project-info">
+        <h3 class="project-name">Landing Page Interativa</h3>
+        <p class="project-desc">Página de apresentação com animações em CSS puro e JavaScript vanilla. Design responsivo, acessível e com atenção aos detalhes de micro-interação.</p>
+        <div class="project-tags">
+          <span class="tag html">HTML</span>
+          <span class="tag html">CSS</span>
+          <span class="tag js">JavaScript</span>
+        </div>
+      </div>
+      <a href="https://github.com/" target="_blank" class="project-arrow">↗</a>
+    </div>
+
+    <div class="project-row reveal reveal-d2">
+      <span class="project-num">03</span>
+      <div class="project-info">
+        <h3 class="project-name">To-Do App (JS puro)</h3>
+        <p class="project-desc">Aplicativo de tarefas com persistência via localStorage, filtragem por status, drag & drop e temas claro/escuro. Sem frameworks, só JavaScript.</p>
+        <div class="project-tags">
+          <span class="tag js">JavaScript</span>
+          <span class="tag html">HTML</span>
+          <span class="tag html">CSS</span>
+        </div>
+      </div>
+      <a href="https://github.com/" target="_blank" class="project-arrow">↗</a>
+    </div>
+
+    <div class="project-row reveal reveal-d3">
+      <span class="project-num">04</span>
+      <div class="project-info">
+        <h3 class="project-name">Web Scraper de Notícias</h3>
+        <p class="project-desc">Coleta e organiza artigos de portais de tecnologia usando BeautifulSoup. Exporta para JSON e gera resumo diário automaticamente.</p>
+        <div class="project-tags">
+          <span class="tag py">Python</span>
+          <span class="tag">BeautifulSoup</span>
+          <span class="tag">requests</span>
+        </div>
+      </div>
+      <a href="https://github.com/" target="_blank" class="project-arrow">↗</a>
+    </div>
+  </div>
+</section>
+
+
+<section id="learning">
+  <p class="section-number reveal">// 03</p>
+  <h2 class="section-title reveal reveal-d1">Em <em>aprendizado</em></h2>
+  <p style="font-size:0.95rem;color:var(--ink3);margin-top:-12px;max-width:540px;" class="reveal reveal-d2">
+    Ser dev é estar em constante evolução. Aqui o que estou estudando agora:
+  </p>
+
+  <div class="learning-grid">
+    <div class="learn-card reveal">
+      <div class="learn-card-top">
+        <span class="learn-icon">☕</span>
+        <span class="learn-status ls-learning">aprendendo</span>
+      </div>
+      <p class="learn-name">Java</p>
+      <p class="learn-desc">POO, estruturas de dados, coleções e os fundamentos da linguagem. Objetivo: conseguir construir APIs REST.</p>
+      <div class="learn-progress-wrap">
+        <div class="learn-progress-fill lp-accent" data-width="28"></div>
+      </div>
+    </div>
+
+    <div class="learn-card reveal reveal-d1">
+      <div class="learn-card-top">
+        <span class="learn-icon">🐍</span>
+        <span class="learn-status ls-solid">sólido</span>
+      </div>
+      <p class="learn-name">Python</p>
+      <p class="learn-desc">Scripts de automação, manipulação de dados com pandas, web scraping e lógica geral. Base bem estabelecida.</p>
+      <div class="learn-progress-wrap">
+        <div class="learn-progress-fill lp-green" data-width="72"></div>
+      </div>
+    </div>
+
+    <div class="learn-card reveal reveal-d2">
+      <div class="learn-card-top">
+        <span class="learn-icon">⚡</span>
+        <span class="learn-status ls-growing">crescendo</span>
+      </div>
+      <p class="learn-name">JavaScript</p>
+      <p class="learn-desc">DOM, eventos, fetch API, localStorage, ES6+. Evoluindo de JS básico para padrões mais avançados de front.</p>
+      <div class="learn-progress-wrap">
+        <div class="learn-progress-fill lp-blue" data-width="65"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTATO ── -->
+<section id="contact">
+  <div class="reveal">
+    <p class="section-number">// 04</p>
+    <h2 class="contact-headline">Vamos <em>construir</em><br>algo juntos?</h2>
+    <p class="contact-sub">
+      Estou aberta a oportunidades, freelas, colaborações ou só uma boa conversa sobre tecnologia. Me manda uma mensagem.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:leticiaortizdev@gmail.com" class="contact-link">
+        <span class="contact-link-icon">✉️</span>
+        <span class="contact-link-label">leticiaortizdev@gmail.com</span>
+        <span class="contact-link-arrow">→</span>
+      </a>
+      <!-- WhatsApp  -->
+      <a
+        href="https://wa.me/5548991808159?text=Ol%C3%A1%20Let%C3%ADcia%2C%20vim%20pelo%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar!"
+        target="_blank"
+        rel="noopener"
+        class="contact-link wa-link"
+      >
+        <span class="contact-link-icon">💬</span>
+        <span class="contact-link-label">WhatsApp — clique para conversar</span>
+        <span class="contact-link-arrow">→</span>
+      </a>
+      <a href="https://github.com/" target="_blank" class="contact-link">
+        <span class="contact-link-icon">🐙</span>
+        <span class="contact-link-label">github.com/leticiaortiz</span>
+        <span class="contact-link-arrow">→</span>
+      </a>
+      <a href="https://linkedin.com/" target="_blank" class="contact-link">
+        <span class="contact-link-icon">💼</span>
+        <span class="contact-link-label">linkedin.com/in/leticiaortiz</span>
+        <span class="contact-link-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="contact-form reveal reveal-d2">
+    <h3>// enviar mensagem</h3>
+    <div class="form-group">
+      <label class="form-label">nome</label>
+      <input class="form-input" type="text" placeholder="Seu nome" id="f-nome">
+    </div>
+    <div class="form-group">
+      <label class="form-label">email</label>
+      <input class="form-input" type="email" placeholder="seu@email.com" id="f-email">
+    </div>
+    <div class="form-group">
+      <label class="form-label">mensagem</label>
+      <textarea class="form-textarea" placeholder="Conta um pouco sobre o que você precisa..." id="f-msg"></textarea>
+    </div>
+    <button class="form-submit" onclick="sendMsg()">enviar mensagem →</button>
+    <p id="form-feedback" style="font-family:var(--mono);font-size:0.7rem;color:var(--green);margin-top:10px;display:none;">
+      ✓ mensagem enviada! retorno em breve.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-left">
+    <span>leticia</span>.dev — feito com 🧡 e muito café
+  </div>
+  <div class="footer-right">
+    © 2025 Letícia Ortiz · aberta a oportunidades
+  </div>
+</footer>
+
+<script>
+/* ── Cursor ── */
+const cur  = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cur.style.left = mx + 'px'; cur.style.top = my + 'px';
+});
+(function animRing(){
+  rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+  requestAnimationFrame(animRing);
+})();
+
+
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('solid', window.scrollY > 30);
+});
+
+
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+revealEls.forEach(el => io.observe(el));
+
+const skillBars = document.querySelectorAll('.skill-bar');
+const skillObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) { e.target.style.width = e.target.dataset.width + '%'; skillObs.unobserve(e.target); }
+  });
+}, { threshold: 0.3 });
+skillBars.forEach(b => skillObs.observe(b));
+
+const progressBars = document.querySelectorAll('.learn-progress-fill');
+const progObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) { e.target.style.width = e.target.dataset.width + '%'; progObs.unobserve(e.target); }
+  });
+}, { threshold: 0.3 });
+progressBars.forEach(b => progObs.observe(b));
+
+
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if(window.scrollY >= s.offsetTop - 140) current = s.id; });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+  });
+});
+
+
+function sendMsg() {
+  const nome  = document.getElementById('f-nome').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const msg   = document.getElementById('f-msg').value.trim();
+  const fb    = document.getElementById('form-feedback');
+  if(!nome || !email || !msg) {
+    fb.style.color = 'var(--accent)';
+    fb.textContent = '⚠ preencha todos os campos.';
+    fb.style.display = 'block'; return;
+  }
+  fb.style.color = 'var(--green)';
+  fb.textContent = '✓ mensagem enviada! retorno em breve.';
+  fb.style.display = 'block';
+  document.getElementById('f-nome').value = '';
+  document.getElementById('f-email').value = '';
+  document.getElementById('f-msg').value = '';
+  setTimeout(() => { fb.style.display = 'none'; }, 4000);
+}
+
+/* ── Typewriter ── */
+const roleEl = document.querySelector('.hero-role');
+const roles = [
+  '// FRONTEND DEV · PYTHON · JS',
+  '// CRIANDO COISAS NA WEB',
+  '// APRENDENDO JAVA 🔥',
+  '// FRONTEND DEV · PYTHON · JS',
+];
+let ri = 0, ci = 0, typing = true;
+function typeRole() {
+  const text = roles[ri];
+  if(typing) {
+    roleEl.textContent = text.slice(0, ci + 1);
+    ci++;
+    if(ci >= text.length) { typing = false; setTimeout(typeRole, 1800); return; }
+    setTimeout(typeRole, 60);
+  } else {
+    roleEl.textContent = text.slice(0, ci - 1);
+    ci--;
+    if(ci <= 0) {
+      typing = true; ri = (ri + 1) % roles.length; ci = 0;
+      setTimeout(typeRole, 300); return;
+    }
+    setTimeout(typeRole, 30);
+  }
+}
+setTimeout(typeRole, 1500);
+</script>
+</body>
+</html>
